@@ -27,8 +27,9 @@ internal object ImageTaskFactory {
         val tag = "$label:$version".lowercase()
         val dir = directory.map { it.dir("images/${template.name}") }
         run {// docker build
-            val task = "dockerisImageBuild${name.capitalized()}".taskify()
+            val task = "dockerisImageBuild${tag.capitalized()}".taskify()
             project.tasks.register<Exec>(task) {
+                outputs.upToDateWhen { false }
                 commandLine("docker", "build", "-t", tag, ".")
                 workingDir(dir)
                 dependsOn(create)

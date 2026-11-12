@@ -6,6 +6,7 @@ import utils.capitalized
 internal fun String.taskify() = split("-").joinToString("") { it.capitalized() }
     .split(".").joinToString("") { it.capitalized() }
     .split("/").joinToString("") { it.capitalized() }
+    .split(":").joinToString("") { it.capitalized() }
 
 internal fun String.hyphenize() = flatMap {
     if (it in 'A'..'Z') {

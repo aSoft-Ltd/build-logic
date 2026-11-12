@@ -32,14 +32,14 @@ abstract class DockateExtension(internal val project: Project) {
             build(output, name, dependsOn)
         }
 
-        val build = tasks.register<Exec>("dockerImageBuild${name.capitalized()}") {
+        val build = tasks.register<Exec>("dockerImageBuild${name.capitalized()}${version.capitalized()}".taskify()) {
             group = "Docker Image Build"
             commandLine("docker", "build", "-t", "$name:$version", ".")
             workingDir(output)
             if (dependsOn != null) dependsOn(dependsOn)
             dependsOn(tf.create)
         }
-        val remove = tasks.register<Exec>("dockerImageRemove${name.capitalized()}") {
+        val remove = tasks.register<Exec>("dockerImageRemove${name.capitalized()}${version.capitalized()}".taskify()) {
             group = "Docker Image Remove"
             commandLine("docker", "image", "remove", "$name:$version")
         }

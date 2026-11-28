@@ -4,10 +4,10 @@ import java.io.File
 pluginManagement {
     enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
     repositories {
-        maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
-        mavenCentral()
         google()
         gradlePluginPortal()
+        maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
+        mavenCentral()
     }
 }
 

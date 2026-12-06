@@ -29,7 +29,8 @@ internal object ImageTaskFactory {
         run {// docker build
             val task = "dockerisImageBuild${label.capitalized()}".taskify()
             project.tasks.register<Exec>(task) {
-                inputs.property("tag",tag)
+                inputs.property("tag",project.provider { tag })
+                outputs.upToDateWhen { false }
                 commandLine("docker", "build", "-t", tag, ".")
                 workingDir(dir)
                 dependsOn(create)
@@ -39,7 +40,8 @@ internal object ImageTaskFactory {
         run {// docker remove
             val task = "dockerisImageRemove${label.capitalized()}FromLocalRegistry".taskify()
             project.tasks.register<Exec>(task) {
-                inputs.property("tag",tag)
+                inputs.property("tag",project.provider { tag })
+                outputs.upToDateWhen { false }
                 commandLine("docker", "image", "rm", tag)
                 workingDir(dir)
                 dependsOn(create)

@@ -23,6 +23,8 @@ object RegistryStackTaskFactory {
 
             val rm = "dockerisImageRemove${image.name.taskify().capitalized()}From${name.taskify().capitalized()}Registry"
             if (project.tasks.findByName(rm) == null) project.tasks.register<Exec>(rm) {
+                inputs.property("tag",project.provider { tag })
+                outputs.upToDateWhen { false }
                 commandLine("docker", "image", "rm", tag)
                 workingDir(location)
             }
@@ -40,6 +42,8 @@ object RegistryStackTaskFactory {
                     add("--push")
                     add(".")
                 }
+                inputs.property("tag",project.provider { tag })
+                outputs.upToDateWhen { false }
                 commandLine(listOf("sh","-c",script.joinToString(" ")))
                 workingDir(location)
                 dependsOn("create" + "-${image.name}-dockerfile".taskify())

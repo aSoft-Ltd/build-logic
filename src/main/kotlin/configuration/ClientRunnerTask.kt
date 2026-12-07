@@ -30,11 +30,6 @@ abstract class ClientRunnerTask : DefaultTask() {
      * import kotlinx.serialization.json.Json
      * import majestic.config.ClientConfig
      *
-     * private val serializer by lazy {
-     *     Json {
-     *         ignoreUnknownKeys = true
-     *     }
-     * }
      *
      * fun configuration(): ClientConfig = serializer.decodeFromString(ClientConfig.serializer(), json)
      */
@@ -44,19 +39,12 @@ abstract class ClientRunnerTask : DefaultTask() {
         appendLine("import kotlinx.serialization.json.Json")
         appendLine("import majestic.config.ClientConfig")
         appendLine()
-        appendLine("private val json = \"\"\"")
-        appendLine(raw)
-        appendLine("\"\"\"")
-        appendLine()
         appendLine(
-            """
-            private val serializer by lazy {
-                Json {
-                    ignoreUnknownKeys = true
-                }
-            }
-            
-            fun configuration(): ClientConfig = serializer.decodeFromString(ClientConfig.serializer(), json)
+            """       
+            fun configuration(codec: Json): ClientConfig = codec.decodeFromString(
+                deserializer = ClientConfig.serializer(),
+                string = ${raw.split("\n").joinToString(prefix = "\"\"\"", separator = " ", postfix = "\"\"\"") { it.trim() }}
+            )
             
             val ClientConfig.version: String get() = "${version.get()}"
         """.trimIndent()
